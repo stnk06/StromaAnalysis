@@ -1,0 +1,82 @@
+﻿<UserControl x:Class="StromaAnalysis.Views.StockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:StromaAnalysis.Views"
+             xmlns:vm="clr-namespace:StromaAnalysis.ViewModels"
+             xmlns:core="clr-namespace:StromaAnalysis.Core"
+             mc:Ignorable="d" 
+             d:DataContext="{d:DesignInstance Type=vm:StockViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="600" d:DesignWidth="1000"
+             Background="WhiteSmoke">
+
+    <UserControl.Resources>
+        <core:StockLevelToColorConverter x:Key="StockLevelToColorConverter" />
+
+        <Style TargetType="Button" x:Key="RefreshButton">
+            <Setter Property="Padding" Value="15,8" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="#007ACC" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <Style TargetType="DataGrid" x:Key="StockDataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="Margin" Value="10" />
+            <Setter Property="AlternatingRowBackground" Value="#F9F9F9" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#E0E0E0" />
+            <Setter Property="VerticalGridLinesBrush" Value="#E0E0E0" />
+            <Setter Property="SelectionMode" Value="Single" />
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" 
+                BorderBrush="#DDD" BorderThickness="0,0,0,1" 
+                Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Остатки готовой продукции по партиям" 
+                           FontSize="16" FontWeight="Bold" 
+                           VerticalAlignment="Center" Margin="0,0,20,0"/>
+
+                <Button Command="{Binding LoadStockCommand}" 
+                        Style="{StaticResource RefreshButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="↻" Margin="0,0,8,0" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock Text="Обновить остатки" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <DataGrid Grid.Row="1" 
+                  Style="{StaticResource StockDataGrid}"
+                  ItemsSource="{Binding AvailableStock}">
+            <DataGrid.Columns>
+                <!-- 3) ID скрыт -->
+                <DataGridTextColumn Header="Продукт" Binding="{Binding ProductName}" Width="3*"/>
+                <DataGridTextColumn Header="Дата выпуска" Binding="{Binding MetricDate, StringFormat='dd.MM.yyyy'}" Width="1.5*"/>
+                <DataGridTextColumn Header="Начальный объем" Binding="{Binding ActualAmount, StringFormat='N0'}" Width="1.5*"/>
+                <DataGridTextColumn Header="Остаток" Binding="{Binding AvailableStock, StringFormat='N0'}" Width="1.5*" FontWeight="Bold">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{Binding AvailableStock, Converter={StaticResource StockLevelToColorConverter}}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Комментарий к партии" Binding="{Binding Notes}" Width="2*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

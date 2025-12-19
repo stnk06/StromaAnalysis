@@ -1,0 +1,81 @@
+﻿<Window x:Class="StromaAnalysis.Views.CustomMessageBox"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Подтверждение" 
+        Height="247" Width="400"
+        WindowStartupLocation="CenterOwner"
+        AllowsTransparency="True" 
+        WindowStyle="None" 
+        Background="Transparent">
+
+    <Window.Resources>
+        <Style TargetType="Button" x:Key="YesButton">
+            <Setter Property="Background" Value="#dc3545" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Padding" Value="20,10" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style TargetType="Button" x:Key="NoButton">
+            <Setter Property="Background" Value="#6c757d" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Padding" Value="20,10" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+    </Window.Resources>
+
+    <Border Background="White" CornerRadius="10" BorderBrush="#AAA" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="0" BlurRadius="15" Color="#888" Opacity="0.5"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!-- Заголовок -->
+                <RowDefinition Height="*" />
+                <!-- Сообщение -->
+                <RowDefinition Height="Auto" />
+                <!-- Кнопки -->
+            </Grid.RowDefinitions>
+
+            <!-- 1. ЗАГОЛОВОК -->
+            <Border Grid.Row="0" Background="#ffc107" CornerRadius="10,10,0,0" Padding="10">
+                <TextBlock x:Name="TxtTitle" Text="Требуется подтверждение" 
+                           Foreground="#333" FontSize="16" FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- 2. СООБЩЕНИЕ -->
+            <TextBlock x:Name="TxtMessage" Grid.Row="1" 
+                       Text="Вы уверены, что хотите выполнить это действие?"
+                       TextWrapping="Wrap"
+                       Margin="20"
+                       FontSize="14"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+
+            <!-- 3. КНОПКИ -->
+            <Border Grid.Row="2" Background="#F0F0F0" 
+                    CornerRadius="0,0,10,10" 
+                    BorderBrush="#DDD" BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="15">
+                    <Button Content="Нет" 
+                            Click="NoButton_Click"
+                            Style="{StaticResource NoButton}" 
+                            Margin="0,0,10,0"/>
+
+                    <Button Content="Да" 
+                            Click="YesButton_Click"
+                            Style="{StaticResource YesButton}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,195 @@
+﻿<UserControl x:Class="StromaAnalysis.Views.CostsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:StromaAnalysis.Views"
+             xmlns:vm="clr-namespace:StromaAnalysis.ViewModels"
+             mc:Ignorable="d" 
+             d:DataContext="{d:DesignInstance Type=vm:CostsViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="600" d:DesignWidth="1000"
+             Background="WhiteSmoke">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+        <Style TargetType="Button" x:Key="ActionButton">
+            <Setter Property="Padding" Value="15,8" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="5" />
+        </Style>
+        <Style TargetType="Button" x:Key="AddButton" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#28a745" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style TargetType="Button" x:Key="EditButton" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#ffc107" />
+            <Setter Property="Foreground" Value="#333" />
+        </Style>
+        <Style TargetType="Button" x:Key="DeleteButton" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#dc3545" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <Style TargetType="Border" x:Key="CrudPanel">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Padding" Value="10,5,10,5" />
+        </Style>
+
+        <Style TargetType="DataGrid" x:Key="CostDataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="Margin" Value="10" />
+            <Setter Property="AlternatingRowBackground" Value="#F9F9F9" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#E0E0E0" />
+            <Setter Property="VerticalGridLinesBrush" Value="#E0E0E0" />
+            <Setter Property="SelectionMode" Value="Single" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <TabControl Margin="5">
+
+            <!-- 1. Вкладка "Сырье" (RawMaterials) -->
+            <TabItem Header="Сырье">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Style="{StaticResource CrudPanel}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                    Visibility="{Binding IsAdmin, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Button Command="{Binding AddRawMaterialCommand}" Style="{StaticResource AddButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="➕" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Добавить"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding EditRawMaterialCommand}" Style="{StaticResource EditButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="✏" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Редактировать"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding DeleteRawMaterialCommand}" Style="{StaticResource DeleteButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="🗑" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Удалить"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="1"
+                              Style="{StaticResource CostDataGrid}"
+                              ItemsSource="{Binding RawMaterials}"
+                              SelectedItem="{Binding SelectedRawMaterial, Mode=TwoWay}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название сырья" Binding="{Binding MaterialName}" Width="3*"/>
+                            <DataGridTextColumn Header="Ед. измерения" Binding="{Binding UnitOfMeasure}" Width="1*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- 2. Вкладка "Затраты на сырье" (MaterialCosts) -->
+            <TabItem Header="Затраты на сырье">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Style="{StaticResource CrudPanel}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                    Visibility="{Binding IsAdmin, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Button Command="{Binding AddMaterialCostCommand}" Style="{StaticResource AddButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="➕" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Добавить"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding EditMaterialCostCommand}" Style="{StaticResource EditButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="✏" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Редактировать"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding DeleteMaterialCostCommand}" Style="{StaticResource DeleteButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="🗑" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Удалить"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="1"
+                              Style="{StaticResource CostDataGrid}"
+                              ItemsSource="{Binding MaterialCosts}"
+                              SelectedItem="{Binding SelectedMaterialCost, Mode=TwoWay}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Сырье" Binding="{Binding MaterialName}" Width="2*"/>
+                            <DataGridTextColumn Header="Ед. изм." Binding="{Binding UnitOfMeasure}" Width="Auto"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding CostDate, StringFormat='dd.MM.yyyy'}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Цена за ед." Binding="{Binding CostPerUnit, StringFormat='C2'}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Примечания" Binding="{Binding Notes}" Width="2*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- 3. Вкладка "Накладные расходы" (OverheadCosts) -->
+            <TabItem Header="Накладные расходы">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Style="{StaticResource CrudPanel}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                    Visibility="{Binding IsAdmin, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Button Command="{Binding AddOverheadCostCommand}" Style="{StaticResource AddButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="➕" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Добавить"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding EditOverheadCostCommand}" Style="{StaticResource EditButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="✏" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Редактировать"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding DeleteOverheadCostCommand}" Style="{StaticResource DeleteButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="🗑" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Удалить"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="1"
+                              Style="{StaticResource CostDataGrid}"
+                              ItemsSource="{Binding OverheadCosts}"
+                              SelectedItem="{Binding SelectedOverheadCost, Mode=TwoWay}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Тип расхода" Binding="{Binding CostType}" Width="2*"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding CostDate, StringFormat='dd.MM.yyyy'}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmount, StringFormat='C2'}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Примечания" Binding="{Binding Notes}" Width="3*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</UserControl>

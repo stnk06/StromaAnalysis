@@ -1,0 +1,224 @@
+﻿<Window x:Class="StromaAnalysis.Views.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Руководство пользователя" 
+        Height="600" Width="800"
+        WindowStartupLocation="CenterOwner"
+        AllowsTransparency="True" 
+        WindowStyle="None" 
+        Background="Transparent">
+
+    <Window.Resources>
+        <!-- Стили для документа -->
+        <Style TargetType="Paragraph">
+            <Setter Property="Margin" Value="0,5,0,5" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontFamily" Value="Calibri" />
+        </Style>
+        <Style x:Key="Header1" TargetType="Paragraph">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#c4b297" />
+            <Setter Property="Margin" Value="0,20,0,10" />
+            <Setter Property="BorderBrush" Value="#EEE" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+        </Style>
+        <Style x:Key="Header2" TargetType="Paragraph">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#333" />
+            <Setter Property="Margin" Value="0,15,0,5" />
+        </Style>
+        <Style x:Key="ListItem" TargetType="Paragraph">
+            <Setter Property="Margin" Value="5,2,0,2" />
+        </Style>
+    </Window.Resources>
+
+    <Border Background="White" CornerRadius="10" BorderBrush="#AAA" BorderThickness="1" Padding="0">
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="0" BlurRadius="15" Color="#888" Opacity="0.5"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок окна -->
+            <Border x:Name="TitleBar" Grid.Row="0" Background="#c4b297" 
+                    CornerRadius="10,10,0,0" Padding="15,10"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📚" Foreground="White" FontSize="16" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Руководство пользователя АИС «СТРОМА-Анализ»" 
+                                   Foreground="White" FontSize="16" FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="&#x2715;"
+                            Width="30" Height="30"
+                            Background="Transparent" Foreground="White"
+                            BorderThickness="0" FontWeight="Bold" FontSize="16"
+                            Cursor="Hand"
+                            Click="CloseButton_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Контент (Руководство) -->
+            <FlowDocumentScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="10,0">
+                <FlowDocument PagePadding="20">
+
+                    <Paragraph Style="{StaticResource Header1}">Введение</Paragraph>
+                    <Paragraph>
+                        АИС «СТРОМА-Анализ» — это система для автоматизации учета производства, анализа продаж и управления затратами. Приложение предназначено для менеджеров, производственного персонала и администраторов.
+                    </Paragraph>
+
+                    <Paragraph Style="{StaticResource Header1}">1. Начало работы</Paragraph>
+                    <Paragraph Style="{StaticResource Header2}">Вход в систему</Paragraph>
+                    <List MarkerStyle="Decimal">
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">Запустите приложение.</Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">Введите
+                                <Run FontWeight="Bold">Логин</Run> и
+                                <Run FontWeight="Bold">Пароль</Run> .
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">Нажмите кнопку «Войти».</Paragraph>
+                        </ListItem>
+                    </List>
+                    <Paragraph FontStyle="Italic" Foreground="Gray" Margin="20,0,0,0">
+                        Примечание: По умолчанию администратор: admin / admin.
+                    </Paragraph>
+
+                    <Paragraph Style="{StaticResource Header1}">2. Главная панель</Paragraph>
+                    <Paragraph>
+                        Здесь представлена сводка за последние 30 дней.
+                    </Paragraph>
+                    <Paragraph Style="{StaticResource Header2}">Карточки КПД:</Paragraph>
+                    <List MarkerStyle="Disc">
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">
+                                <Run FontWeight="Bold">Общая выручка:</Run> Сумма всех продаж.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">
+                                <Run FontWeight="Bold">Объем производства:</Run> Количество произведенной продукции.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">
+                                <Run FontWeight="Bold">Средний % брака:</Run> Отношение брака к факту выпуска.
+                            </Paragraph>
+                        </ListItem>
+                    </List>
+                    <Paragraph Style="{StaticResource Header2}">Кнопки:</Paragraph>
+                    <List MarkerStyle="Circle">
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">
+                                <Run FontWeight="Bold">Обновить</Run> — перезагружает данные.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">
+                                <Run FontWeight="Bold">Печать отчета (PDF)</Run> — сохраняет текущую сводку в PDF файл.
+                            </Paragraph>
+                        </ListItem>
+                    </List>
+
+                    <Paragraph Style="{StaticResource Header1}">3. Анализ Продаж</Paragraph>
+                    <Paragraph>
+                        Раздел для оформления сделок и просмотра истории.
+                    </Paragraph>
+                    <Paragraph Style="{StaticResource Header2}">Создание продажи</Paragraph>
+                    <List MarkerStyle="Decimal">
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">Нажмите кнопку
+                                <Run FontWeight="Bold">«Добавить»</Run> .
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">Выберите Менеджера и Регион.</Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">Выберите партию товара из списка (система покажет доступный остаток).</Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">Укажите Цену и Количество.</Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">Нажмите
+                                <Run FontWeight="Bold">«Сохранить»</Run> .
+                            </Paragraph>
+                        </ListItem>
+                    </List>
+
+                    <Paragraph Style="{StaticResource Header1}">4. Анализ Производства</Paragraph>
+                    <Paragraph>
+                        Учет выпуска продукции. Поле
+                        <Run FontWeight="Bold">Брак</Run> рассчитывается автоматически как разница между Планом и Фактом.
+                    </Paragraph>
+
+                    <Paragraph Style="{StaticResource Header1}">5. Склад</Paragraph>
+                    <Paragraph>
+                        Таблица показывает текущие остатки по каждой партии.
+                    </Paragraph>
+                    <List MarkerStyle="Box">
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">
+                                <Run Foreground="Green" FontWeight="Bold">Зеленый:</Run> Остаток > 1000 шт.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">
+                                <Run Foreground="Orange" FontWeight="Bold">Желтый:</Run> Остаток от 0 до 1000 шт.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph Style="{StaticResource ListItem}">
+                                <Run Foreground="Red" FontWeight="Bold">Красный:</Run> Дефицит или 0.
+                            </Paragraph>
+                        </ListItem>
+                    </List>
+
+                    <Paragraph Style="{StaticResource Header1}">6. Часто задаваемые вопросы</Paragraph>
+                    <Paragraph FontWeight="Bold">В: Я ввожу цену, а поле горит красным.</Paragraph>
+                    <Paragraph>О: Проверьте, что вы вводите только цифры. Буквы недопустимы. Также цена не может быть нулем.</Paragraph>
+
+                    <Paragraph FontWeight="Bold">В: Как сохранить отчет?</Paragraph>
+                    <Paragraph>О: Нажмите кнопку с иконкой принтера или PDF. Выберите место на диске и имя файла.</Paragraph>
+
+                </FlowDocument>
+            </FlowDocumentScrollViewer>
+
+            <!-- Кнопка закрытия снизу -->
+            <Border Grid.Row="2" Background="#F0F0F0" 
+                    CornerRadius="0,0,10,10" 
+                    BorderBrush="#DDD" BorderThickness="0,1,0,0" Padding="10">
+                <Button Content="Закрыть справку" 
+                        Click="CloseButton_Click"
+                        HorizontalAlignment="Right"
+                        Padding="20,8"
+                        Background="#6c757d" Foreground="White"
+                        FontWeight="Bold" BorderThickness="0" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
